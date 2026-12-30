@@ -4,7 +4,6 @@ import tiktoken
 
 from ..config import TOKENIZER_ENCODING
 
-
 def log_token_usage(messages: list[dict[str, str]], reply: str) -> None:
     """Count input/output tokens with tiktoken and print the totals.
 

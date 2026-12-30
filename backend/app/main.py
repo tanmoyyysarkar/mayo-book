@@ -27,7 +27,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
-    # Ensure every table declared on Base exists (SQLite file is created on demand).
+    # Ensure every table declared on Base exists.
     Base.metadata.create_all(bind=engine)
 
     # Mount feature routers.

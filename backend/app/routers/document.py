@@ -14,6 +14,7 @@ from ..db import get_db
 from ..models import Document
 from ..services.pdf import normalize_pdf_filename, write_validated_pdf
 from ..services.storage import Storage, get_storage
+from ..services.ingestion import index_document
 
 router = APIRouter()
 
@@ -80,6 +81,7 @@ async def upload_document(
             storage.delete(storage_key)
             raise
 
+        index_document(db, document, storage)
         return document
 
 
